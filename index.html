@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="3D Atölye - Özgün, kişiye özel ve kaliteli 3D baskı ürünleri.">
+
+    <title>3D Atölye | Hayal Et, Tasarla, Üret</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">3D</span>
+                <span>ATÖLYE</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="#anasayfa">Ana Sayfa</a>
+                <a href="#urunler">Ürünler</a>
+                <a href="#hakkimizda">Hakkımızda</a>
+                <a href="#iletisim">İletişim</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-button" id="cartButton" type="button">
+                    Sepetim
+                    <span id="cartCount">0</span>
+                </button>
+
+              <!--  <a href="/admin/" class="admin-link">Yönetim</a>   -->
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Menüyü aç veya kapat"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- KARŞILAMA ALANI -->
+        <section class="hero" id="anasayfa">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="eyebrow">3D BASKI • ÖZGÜN TASARIM • KİŞİYE ÖZEL</span>
+
+                    <h1>
+                        Hayal Et.
+                        <span>Tasarla.</span>
+                        Üret.
+                    </h1>
+
+                    <p>
+                        Sıradan ürünlerin dışına çık.
+                        Özgün tasarımları ve kişiye özel 3D baskı
+                        ürünlerini 3D Atölye ile keşfet.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#urunler" class="primary-button">
+                            Ürünleri Keşfet
+                        </a>
+
+                        <a href="#hakkimizda" class="secondary-button">
+                            Atölyemizi Tanı
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div>
+                            <strong>3D</strong>
+                            <span>Modern Üretim</span>
+                        </div>
+
+                        <div>
+                            <strong>Özgün</strong>
+                            <span>Tasarım</span>
+                        </div>
+
+                        <div>
+                            <strong>Sana Özel</strong>
+                            <span>Kişiselleştirme</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-glow"></div>
+                    <div class="hero-cube">3D</div>
+                    <span class="floating-label label-one">Yaratıcılık</span>
+                    <span class="floating-label label-two">Üretim</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- KATEGORİLER -->
+        <section class="categories-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">KOLEKSİYONLAR</span>
+                    <h2>Keşfetmeye Başla</h2>
+                    <p>İhtiyacına ve tarzına uygun tasarımları incele.</p>
+                </div>
+
+                <div class="category-list">
+                    <button class="category-button active" data-category="all">
+                        Tüm Ürünler
+                    </button>
+
+                    <button class="category-button" data-category="oyuncak">
+                        Hareketli Oyuncaklar
+                    </button>
+
+                    <button class="category-button" data-category="dekorasyon">
+                        Dekorasyon
+                    </button>
+
+                    <button class="category-button" data-category="aksesuar">
+                        Aksesuar
+                    </button>
+
+                    <button class="category-button" data-category="kisisel">
+                        Kişiye Özel
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ÜRÜNLER -->
+        <section class="products-section" id="urunler">
+            <div class="container">
+
+                <div class="section-heading products-heading">
+                    <div>
+                        <span class="eyebrow">3D ATÖLYE MAĞAZA</span>
+                        <h2>Öne Çıkan Ürünler</h2>
+                        <p>Senin için hazırlanan özgün tasarımlar.</p>
+                    </div>
+
+                    <div class="product-search">
+                        <input
+                            type="search"
+                            id="productSearch"
+                            placeholder="Ürün ara..."
+                            aria-label="Ürün ara"
+                        >
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+
+                    <!-- Ürünler JavaScript ile yüklenecek -->
+
+                    <div class="empty-products">
+                        <div class="empty-icon">✦</div>
+                        <h3>Ürünler hazırlanıyor</h3>
+                        <p>Çok yakında burada yeni tasarımlar olacak.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ATÖLYE TANITIMI -->
+        <section class="about-section" id="hakkimizda">
+            <div class="container about-content">
+
+                <div class="about-visual">
+                    <div class="about-card">
+                        <span class="about-card-icon">⌘</span>
+                        <strong>Hayal Gücü</strong>
+                        <span>Üretime dönüşüyor.</span>
+                    </div>
+                </div>
+
+                <div class="about-text">
+                    <span class="eyebrow">BİZ KİMİZ?</span>
+
+                    <h2>
+                        Fikirlerden
+                        <span>gerçek ürünlere.</span>
+                    </h2>
+
+                    <p>
+                        3D Atölye, dijital tasarımları gerçek dünyaya
+                        taşıyan bir üretim atölyesidir.
+                    </p>
+
+                    <p>
+                        Hareketli oyuncaklardan dekoratif ürünlere,
+                        aksesuarlardan kişiye özel tasarımlara kadar
+                        farklı fikirleri 3D baskı teknolojisiyle
+                        hayata geçiriyoruz.
+                    </p>
+
+                    <a href="#iletisim" class="primary-button">
+                        Bizimle İletişime Geç
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- İLETİŞİM -->
+        <section class="contact-section" id="iletisim">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">BİZE ULAŞ</span>
+                    <h2>Aklında Bir Tasarım mı Var?</h2>
+                    <p>
+                        Kişiye özel ürün ve tasarım taleplerin için
+                        bizimle iletişime geçebilirsin.
+                    </p>
+                </div>
+
+                <a
+                    href="https://wa.me/905537644585"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="primary-button"
+                >
+                    WhatsApp ile İletişim
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ALT BİLGİ -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">3D</span>
+                <span>ATÖLYE</span>
+            </a>
+
+            <p>
+                © <span id="currentYear"></span> 3D Atölye.
+                Tüm hakları saklıdır.
+            </p>
+
+            <a href="#anasayfa">Yukarı Çık ↑</a>
+
+        </div>
+    </footer>
+
+
+    <script type="module" src="/js/main.js"></script>
+
+</body>
+</html>
