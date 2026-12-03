@@ -1,7 +1,12 @@
 ﻿import { defineConfig } from "vite";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const rootDir = fileURLToPath(new URL(".", import.meta.url));
+const siteDir = resolve(rootDir, "3d-atolye");
 
 export default defineConfig({
+    root: siteDir,
     base: "/3d-atolye/",
 
     server: {
@@ -11,14 +16,13 @@ export default defineConfig({
     },
 
     build: {
-        outDir: "dist",
+        outDir: resolve(rootDir, "dist"),
         emptyOutDir: true,
         rollupOptions: {
             input: {
-                main: resolve(__dirname, "index.html"),
-                admin: resolve(__dirname, "admin/index.html")
+                main: resolve(siteDir, "index.html"),
+                admin: resolve(siteDir, "admin.html")
             }
         }
     }
 });
-
