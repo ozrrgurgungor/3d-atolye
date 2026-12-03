@@ -2,7 +2,7 @@
 import { resolve } from "node:path";
 
 export default defineConfig({
-    base: "/3D_Atolye/",
+    base: "/3d-atolye/",
 
     server: {
         host: "0.0.0.0",
@@ -21,3 +21,4 @@ export default defineConfig({
         }
     }
 });
+
