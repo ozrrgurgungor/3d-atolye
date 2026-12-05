@@ -1,282 +1,393 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#080d18">
-    <meta name="description" content="3D Atölye - Özgün, kişiye özel ve kaliteli 3D baskı ürünleri.">
-
-    <title>3D Atölye | Hayal Et, Tasarla, Üret</title>
-
-    <link rel="stylesheet" href="/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katman3D – 3D Baskı Ürünler</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data: blob:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--surface:#fff;--ink:#14202b;--mute:#5d6b79;--line:#d5dce4;--acc:#2f5bff;--accink:#fff;--stage:#dfe5ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1319;--surface:#171e27;--ink:#eef2f6;--mute:#93a1b0;--line:#2a3441;--acc:#6f8cff;--accink:#0e1319;--stage:#1f2833;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1319;--surface:#171e27;--ink:#eef2f6;--mute:#93a1b0;--line:#2a3441;--acc:#6f8cff;--accink:#0e1319;--stage:#1f2833;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Space Grotesk",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:700;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:20px;align-items:center}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:500;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:24px 0 56px}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.035em;margin:0 0 16px}
+.hero p{color:var(--mute);max-width:44ch;margin:0 0 24px}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.stage{position:relative;background:var(--stage);border-radius:20px;touch-action:none;cursor:grab;overflow:hidden}
+.stage:active{cursor:grabbing}
+.stage canvas{display:block;width:100%;height:100%}
+.hero .stage{aspect-ratio:1/1;max-height:460px;width:100%}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.025em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .stage{height:260px;border-radius:0}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{margin:0;font-size:19px}
+.price{font-weight:700;font-size:18px}
+.desc{margin:0;color:var(--mute);font-size:14.5px}
+.meta{font-size:13px;color:var(--mute)}
+.sw{display:flex;gap:8px;align-items:center}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.card .btn{margin-top:auto;width:100%;text-align:center}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding:64px 0}
+.feat h3{margin:0 0 6px;font-size:18px}.feat p{margin:0;color:var(--mute);font-size:15px}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px;margin-bottom:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.contact form{display:grid;gap:10px}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+footer{color:var(--mute);font-size:14px;padding:0 0 40px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;transform:translateX(105%);transition:transform .25s;z-index:20;display:flex;flex-direction:column;gap:12px}
+.drawer.open{transform:none}
+.drawer ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.drawer li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.drawer li button{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit}
+.note{color:var(--acc);font-weight:500;min-height:1.5em}
+.card .btn.ghost{margin:0}
+.opts{display:flex;justify-content:space-between;align-items:center;gap:8px}
+select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.ok{color:#1d9a5b}.wait{color:#b8700a}
+.faq{padding:0 0 56px;max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:500}
+.faq details p{color:var(--mute);margin:8px 0 0}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,15,20,.6);z-index:30;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.modal.open{display:flex}
+.mbox{background:var(--surface);border-radius:20px;max-width:880px;width:100%;max-height:100%;overflow:auto;display:grid;grid-template-columns:1.2fr 1fr}
+.mbox .stage{height:400px;border-radius:0}
+.mbody{padding:24px;display:flex;flex-direction:column;gap:12px}
+.mbody .btn.ghost{margin:0}
+.upload{padding:8px 0 56px}
+.ugrid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.ugrid .stage{height:340px}
+.ugrid>div:last-child{display:grid;gap:12px}
+.wa{background:#1fa855;color:#fff;text-align:center}
+@media(max-width:760px){.hero,.contact,.ugrid,.mbox{grid-template-columns:1fr}nav a{display:none}.mbox .stage{height:300px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer{transition:none}}
+</style>
 </head>
-
 <body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top">Katman3D</a>
+  <nav><a href="#urunler">Ürünler</a><a href="#stl">Kendi modelin</a><a href="#hakkimizda">Üretim</a><a href="#sss">Kargo ve iade</a><a href="#iletisim">İletişim</a>
+  <button class="cartbtn" id="cartBtn">Sepet (<span id="cnt">0</span>)</button></nav>
+</header>
 
-    <!-- ÜST MENÜ -->
-    <header class="site-header">
-        <div class="container header-content">
+<section class="hero" id="top">
+  <div>
+    <h1>Katman katman üretilen, elinizde çevirebileceğiniz ürünler.</h1>
+    <p>Dekoratif ve işlevli 3D baskı ürünleri. Satın almadan önce her modeli fare veya parmağınızla döndürüp her açıdan inceleyin.</p>
+    <a class="btn" href="#urunler">Ürünleri incele</a><a class="btn ghost" href="#iletisim">Özel sipariş</a>
+  </div>
+  <div class="stage" id="heroStage" aria-label="Döndürülebilir 3D model"><span class="hint">Sürükleyerek döndürün</span></div>
+</section>
 
-            <a href="/" class="logo">
-                <span class="logo-icon">3D</span>
-                <span>ATÖLYE</span>
-            </a>
+<section id="urunler">
+  <h2>Ürünler</h2>
+  <p class="sub">Her kartta model 360° döner. Rengi seçin, sepete ekleyin.</p>
+  <div class="filters" id="filters" role="group" aria-label="Kategori filtresi"></div>
+  <div class="grid" id="grid"></div>
+</section>
 
-            <nav class="main-nav" id="mainNav">
-                <a href="#anasayfa">Ana Sayfa</a>
-                <a href="#urunler">Ürünler</a>
-                <a href="#hakkimizda">Hakkımızda</a>
-                <a href="#iletisim">İletişim</a>
-            </nav>
+<section class="upload" id="stl">
+  <h2>Kendi modelini önizle</h2>
+  <p class="sub">STL dosyanızı seçin ve tarayıcıda döndürün. Dosya hiçbir yere gönderilmez.</p>
+  <div class="ugrid">
+    <div class="stage" id="uStage" aria-label="STL önizleme"><span class="hint">Sürükleyerek döndürün</span></div>
+    <div>
+      <input type="file" id="stlFile" accept=".stl" aria-label="STL dosyası seç">
+      <div class="meta" id="stlInfo">Henüz dosya seçilmedi. Örnek olarak bir küp gösteriliyor.</div>
+      <a class="btn" href="#iletisim" id="stlQuote">Bu model için teklif iste</a>
+    </div>
+  </div>
+</section>
 
-            <div class="header-actions">
-                <button class="cart-button" id="cartButton" type="button">
-                    Sepetim
-                    <span id="cartCount">0</span>
-                </button>
+<section class="feat" id="hakkimizda">
+  <div><h3>PLA ve PETG malzeme</h3><p>Dayanıklı, geri dönüştürülebilir filamentler. Dış mekân ürünlerinde PETG kullanılır.</p></div>
+  <div><h3>0,12 mm katman hassasiyeti</h3><p>İnce detaylı baskılar, elle yüzey düzeltmesi ve kalite kontrolle gönderilir.</p></div>
+  <div><h3>2–4 iş günü teslim</h3><p>Stoktaki ürünler 24 saatte kargoya verilir. Özel baskılar için süre sipariş sırasında bildirilir.</p></div>
+</section>
 
-              <!--  <a href="/admin/" class="admin-link">Yönetim</a>   -->
+<section class="faq" id="sss">
+  <h2>Kargo, iade ve ödeme</h2>
+  <p class="sub">Örnek metinlerdir, kendi koşullarınıza göre güncellenmelidir.</p>
+  <details><summary>Kargo ne kadar sürer, ücreti nedir?</summary><p>Stoktaki ürünler 24 saat içinde kargoya verilir, teslimat 2–4 iş günüdür. 500 ₺ ve üzeri siparişlerde kargo ücretsizdir (örnek koşul).</p></details>
+  <details><summary>Siparişe özel ürünler ne zaman hazır olur?</summary><p>Baskı süresi modele bağlıdır, genellikle 3–5 iş günüdür. Sipariş sırasında kesin süre WhatsApp üzerinden bildirilir.</p></details>
+  <details><summary>İade ve değişim var mı?</summary><p>Hasarlı veya hatalı ürünlerde 14 gün içinde ücretsiz değişim yapılır. Kişiye özel üretilen ürünlerde iade koşulları farklı olabilir; yasal metni satışa başlamadan önce bir danışmanla netleştirin.</p></details>
+  <details><summary>Nasıl ödeme yapılır?</summary><p>Şimdilik sipariş WhatsApp üzerinden alınır ve ödeme havale/EFT ile yapılır. Kredi kartı ödemesi için altyapı eklenecektir.</p></details>
+  <details><summary>Renk ve boyut farkı olur mu?</summary><p>Renkler ekrandan hafif farklı görünebilir. Boyut seçenekleri küçük (%80), orta (%100) ve büyük (%135) ölçeğindedir ve fiyat buna göre değişir.</p></details>
+</section>
 
-                <button
-                    class="menu-toggle"
-                    id="menuToggle"
-                    type="button"
-                    aria-label="Menüyü aç veya kapat"
-                    aria-expanded="false"
-                >
-                    ☰
-                </button>
-            </div>
+<section class="contact" id="iletisim">
+  <div><h2>Özel sipariş</h2><p class="sub">Kendi modelinizi (STL) gönderin ya da fikrinizi anlatın, fiyat teklifi verelim.</p><p class="meta">Örnek site. Bilgiler gerçek değildir.</p></div>
+  <form id="form">
+    <input required placeholder="Adınız" aria-label="Adınız">
+    <input required type="email" placeholder="E-posta" aria-label="E-posta">
+    <textarea required rows="3" placeholder="Ne üretmek istiyorsunuz?" aria-label="Mesaj"></textarea>
+    <button class="btn" type="submit">Teklif iste</button>
+    <div class="note" id="fnote" role="status"></div>
+  </form>
+</section>
+<footer>© 2026 Katman3D. Tüm hakları saklıdır.</footer>
+</div>
 
-        </div>
-    </header>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Ürün detayı">
+  <div class="mbox">
+    <div class="stage" id="mStage"><span class="hint">Sürükleyin, tekerlekle yakınlaştırın</span></div>
+    <div class="mbody">
+      <h2 id="mName" style="margin:0"></h2>
+      <div class="price" id="mPrice"></div>
+      <p class="desc" id="mDesc"></p>
+      <div class="meta" id="mMeta"></div>
+      <div class="opts"><div class="sw" id="mSw" role="group" aria-label="Renk"></div><select id="mSize" aria-label="Boyut"><option>Küçük</option><option>Orta</option><option>Büyük</option></select></div>
+      <button class="btn" id="mAdd">Sepete ekle</button>
+      <button class="btn ghost" id="mClose">Kapat</button>
+    </div>
+  </div>
+</div>
 
+<aside class="drawer" id="drawer" aria-label="Sepet">
+  <div class="row"><h2 style="font-size:22px;margin:0">Sepetiniz</h2><button class="chip" id="closeCart">Kapat</button></div>
+  <ul id="items"></ul>
+  <div class="row"><strong>Toplam</strong><strong id="total">0 ₺</strong></div>
+  <div style="display:grid;gap:8px">
+    <input id="cName" placeholder="Adınız soyadınız" maxlength="100" autocomplete="name" aria-label="Ad soyad">
+    <input id="cPhone" type="tel" placeholder="Telefon" maxlength="30" autocomplete="tel" aria-label="Telefon">
+    <textarea id="cAddr" rows="2" placeholder="Teslimat adresi" maxlength="300" aria-label="Teslimat adresi"></textarea>
+    <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  </div>
+  <button class="btn" id="checkout">Siparişi kaydet</button>
+  <a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/905537644585">WhatsApp ile sipariş ver</a>
+  <div class="note" id="cnote" role="status"></div>
+</aside>
 
-    <main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var COLORS={Antrasit:0x2b3138,Beyaz:0xf1f1ee,Mavi:0x2f5bff,Turuncu:0xff7a1a,Yeşil:0x2fae7b};
+function hex(c){return '#'+('000000'+c.toString(16)).slice(-6)}
+function gearGeo(){
+  var n=12,s=new THREE.Shape(),r1=1,r2=1.28,i,a;
+  for(i=0;i<n;i++){
+    a=i/n*Math.PI*2;var d=Math.PI*2/n;
+    [[0,r1],[.2,r2],[.55,r2],[.75,r1]].forEach(function(p,k){var t=a+p[0]*d;
+      k?s.lineTo(Math.cos(t)*p[1],Math.sin(t)*p[1]):(i?s.lineTo(Math.cos(t)*p[1],Math.sin(t)*p[1]):s.moveTo(Math.cos(t)*p[1],Math.sin(t)*p[1]))});
+  }
+  var h=new THREE.Path();h.absarc(0,0,.4,0,Math.PI*2,true);s.holes.push(h);
+  var g=new THREE.ExtrudeGeometry(s,{depth:.5,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:1});g.center();return g}
+function standGeo(){
+  var s=new THREE.Shape();
+  [[0,0],[1.8,0],[1.8,.22],[1.05,.22],[1.55,1.7],[1.3,1.8],[.75,.45],[0,.45]].forEach(function(p,i){i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1])});
+  var g=new THREE.ExtrudeGeometry(s,{depth:1.3,bevelEnabled:false});g.center();return g}
+function vaseGeo(){
+  var p=[],i;for(i=0;i<=40;i++){var t=i/40;p.push(new THREE.Vector2(.55+.35*Math.sin(t*Math.PI*1.6+.4)+.15*t,(t-.5)*2.6))}
+  var g=new THREE.LatheGeometry(p,28);return g}
+function potGeo(){return new THREE.CylinderGeometry(1.1,.7,1.3,6,1,true)}
+function knotGeo(){return new THREE.TorusKnotGeometry(.8,.3,140,16,2,3)}
+function honeyGeo(){
+  var gs=[],m=new THREE.Matrix4(),all=new THREE.Group(),pos=[[0,0],[1.05,0],[-1.05,0],[.52,.91],[-.52,.91],[.52,-.91],[-.52,-.91]],hs=[1.4,1,1.2,.8,1.1,.9,1.3];
+  pos.forEach(function(p,i){var g=new THREE.CylinderGeometry(.58,.58,hs[i],6);g.translate(p[0],hs[i]/2-.7,p[1]);gs.push(g)});
+  return gs}
+var P=[
+ {n:'Spiral Vazo',c:'Dekor',p:349,d:'Dalgalı profilli, kuru çiçek ve tek dal için uygun vazo.',m:'PLA · 22 cm',g:vaseGeo,flat:false},
+ {n:'Low-Poly Saksı',c:'Dekor',p:189,d:'Altıgen yüzeyli, sukulentler için küçük saksı.',m:'PLA · 11 cm',g:potGeo,flat:true,side:true},
+ {n:'Telefon Standı',c:'Masa',p:129,d:'Telefon ve küçük tabletler için eğimli stand.',m:'PETG · 9 cm',g:standGeo,flat:true},
+ {n:'Dişli Kalemlik',c:'Masa',p:219,d:'Mekanik bir görünüm isteyen masalar için dişli heykel.',m:'PLA · 8 cm',g:gearGeo,flat:true},
+ {n:'Düğüm Heykel',c:'Dekor',p:299,d:'Tek parça, sürekli akan form. Raf ve kitaplık için.',m:'PLA · 14 cm',g:knotGeo,flat:false},
+ {n:'Petek Organizer',c:'Masa',p:279,d:'Altı gözlü petek yapı: kalem, klips ve küçük aletler.',m:'PETG · 12 cm',g:honeyGeo,flat:true,multi:true}
+];
+var viewers=[];
+function makeViewer(el,prod,color,big){
+  var w=el.clientWidth||300,h=el.clientHeight||260;
+  var r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h);el.appendChild(r.domElement);
+  var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,w/h,.1,50);cam.position.set(0,0,5.2);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x556677,.9));
+  var dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(3,4,5);sc.add(dl);
+  var dl2=new THREE.DirectionalLight(0xffffff,.35);dl2.position.set(-4,-2,-3);sc.add(dl2);
+  var mat=new THREE.MeshStandardMaterial({color:color,roughness:.62,metalness:.05,flatShading:!!prod.flat,side:THREE.DoubleSide});
+  var grp=new THREE.Group(),g=prod.g();
+  if(prod.multi){g.forEach(function(x){grp.add(new THREE.Mesh(x,mat))})}else{grp.add(new THREE.Mesh(g,mat))}
+  var box=new THREE.Box3().setFromObject(grp),size=new THREE.Vector3(),ctr=new THREE.Vector3();box.getSize(size);box.getCenter(ctr);
+  var k=2.5/Math.max(size.x,size.y,size.z);grp.children.forEach(function(c){c.position.sub(ctr)});
+  var root=new THREE.Group();root.add(grp);root.scale.setScalar(k);root.rotation.set(.35,.6,0);sc.add(root);
+  var v={el:el,r:r,sc:sc,cam:cam,root:root,mat:mat,vis:true,idle:0,drag:false,lx:0,ly:0};
+  el.addEventListener('pointerdown',function(e){v.drag=true;v.lx=e.clientX;v.ly=e.clientY;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',function(e){if(!v.drag)return;root.rotation.y+=(e.clientX-v.lx)*.012;root.rotation.x+=(e.clientY-v.ly)*.012;v.lx=e.clientX;v.ly=e.clientY});
+  function up(){v.drag=false;v.idle=performance.now()+1800}
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  new IntersectionObserver(function(en){v.vis=en[0].isIntersecting}).observe(el);
+  new ResizeObserver(function(){var W=el.clientWidth,H=el.clientHeight;if(W&&H){r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()}}).observe(el);
+  viewers.push(v);return v}
+function loop(t){requestAnimationFrame(loop);
+  viewers.forEach(function(v){if(!v.vis)return;
+    if(!v.drag&&t>v.idle&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.root.rotation.y+=.006;
+    v.r.render(v.sc,v.cam)})}
+function money(n){return n.toLocaleString('tr-TR')+' ₺'}
+var SIZES={'Küçük':.8,'Orta':1,'Büyük':1.35};
+function price(p,s){return Math.round(p.p*SIZES[s]/5)*5}
 
-        <!-- KARŞILAMA ALANI -->
-        <section class="hero" id="anasayfa">
-            <div class="container hero-content">
+// hero
+makeViewer(document.getElementById('heroStage'),P[3],COLORS.Mavi,true);
 
-                <div class="hero-text">
-                    <span class="eyebrow">3D BASKI • ÖZGÜN TASARIM • KİŞİYE ÖZEL</span>
+// cards
+var grid=document.getElementById('grid'),cats=['Tümü'].concat(P.map(function(p){return p.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var filters=document.getElementById('filters');
+P.forEach(function(p,i){
+  var st=i%3!==2,card=document.createElement('article');card.className='card';card.dataset.cat=p.c;
+  card.innerHTML='<div class="stage" role="img" aria-label="'+p.n+' 3D model, döndürmek için sürükleyin"><span class="hint">Döndürmek için sürükleyin</span></div><div class="body"><div class="row"><h3>'+p.n+'</h3><span class="price">'+money(p.p)+'</span></div><p class="desc">'+p.d+'</p><div class="meta">'+p.m+' · <strong class="'+(st?'ok':'wait')+'">'+(st?'Stokta':'Siparişe özel, 3-5 gün')+'</strong></div><div class="opts"><div class="sw" role="group" aria-label="Renk"></div><select class="size" aria-label="Boyut"><option>Küçük</option><option selected>Orta</option><option>Büyük</option></select></div><button class="btn">Sepete ekle</button><button class="btn ghost det">Detayları gör</button></div>';
+  grid.appendChild(card);
+  var cur='Antrasit',size='Orta',v=makeViewer(card.querySelector('.stage'),p,COLORS[cur]),sw=card.querySelector('.sw'),sz=card.querySelector('.size'),pr=card.querySelector('.price');
+  sz.onchange=function(){size=sz.value;pr.textContent=money(price(p,size))};
+  Object.keys(COLORS).forEach(function(name){var b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.background=hex(COLORS[name]);b.setAttribute('aria-pressed',name===cur);
+    b.onclick=function(){cur=name;v.mat.color.setHex(COLORS[name]);[].forEach.call(sw.children,function(x){x.setAttribute('aria-pressed',x===b)})};sw.appendChild(b)});
+  card.querySelector('.btn').onclick=function(){add(p,cur,size)};card.querySelector('.det').onclick=function(){openModal(p,cur,size)}});
+cats.forEach(function(c,i){var b=document.createElement('button');b.className='chip';b.textContent=c;b.setAttribute('aria-pressed',i===0);
+  b.onclick=function(){[].forEach.call(filters.children,function(x){x.setAttribute('aria-pressed',x===b)});
+    [].forEach.call(grid.children,function(cd){cd.style.display=(c==='Tümü'||cd.dataset.cat===c)?'':'none'})};filters.appendChild(b)});
 
-                    <h1>
-                        Hayal Et.
-                        <span>Tasarla.</span>
-                        Üret.
-                    </h1>
+// cart (memory only)
+var cart=[],drawer=document.getElementById('drawer'),items=document.getElementById('items');
+function add(p,color,size){size=size||'Orta';cart.push({n:p.n,p:price(p,size),c:color+', '+size});render();drawer.classList.add('open')}
+function render(){items.innerHTML='';var t=0;
+  if(!cart.length){items.innerHTML='<li><span class="meta">Sepetiniz boş. Bir ürün ekleyin.</span></li>'}
+  cart.forEach(function(x,i){t+=x.p;var li=document.createElement('li');li.innerHTML='<span>'+x.n+' <span class="meta">('+x.c+')</span><br><strong>'+money(x.p)+'</strong></span>';
+    var b=document.createElement('button');b.textContent='Kaldır';b.onclick=function(){cart.splice(i,1);render()};li.appendChild(b);items.appendChild(li)});
+  document.getElementById('cnt').textContent=cart.length;document.getElementById('total').textContent=money(t);
+  var msg='Merhaba, sipariş vermek istiyorum:\n'+cart.map(function(x){return '- '+x.n+' ('+x.c+') '+money(x.p)}).join('\n')+'\nToplam: '+money(t);
+  document.getElementById('wa').href='https://wa.me/905537644585'+(cart.length?'?text='+encodeURIComponent(msg):'')}
+document.getElementById('cartBtn').onclick=function(){drawer.classList.toggle('open')};
+document.getElementById('closeCart').onclick=function(){drawer.classList.remove('open')};
 
-                    <p>
-                        Sıradan ürünlerin dışına çık.
-                        Özgün tasarımları ve kişiye özel 3D baskı
-                        ürünlerini 3D Atölye ile keşfet.
-                    </p>
+document.getElementById('form').onsubmit=function(e){e.preventDefault();document.getElementById('fnote').textContent='Mesajınız alındı. En kısa sürede dönüş yapacağız.';e.target.reset()};
+// detail modal
+var modal=document.getElementById('modal'),mv=null,mSt=document.getElementById('mStage');
+function openModal(p,color,size){size=size||'Orta';
+  modal.classList.add('open');
+  document.getElementById('mName').textContent=p.n;var ms=document.getElementById('mSize'),mp=document.getElementById('mPrice');ms.value=size;mp.textContent=money(price(p,size));ms.onchange=function(){mp.textContent=money(price(p,ms.value))};
+  document.getElementById('mDesc').textContent=p.d;document.getElementById('mMeta').textContent=p.m;
+  var cur=color;mv=makeViewer(mSt,p,COLORS[color]);
+  var sw=document.getElementById('mSw');sw.innerHTML='';
+  Object.keys(COLORS).forEach(function(name){var b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.background=hex(COLORS[name]);b.setAttribute('aria-pressed',name===cur);
+    b.onclick=function(){cur=name;mv.mat.color.setHex(COLORS[name]);[].forEach.call(sw.children,function(x){x.setAttribute('aria-pressed',x===b)})};sw.appendChild(b)});
+  document.getElementById('mAdd').onclick=function(){add(p,cur,ms.value);closeModal()};
+  document.getElementById('mClose').focus()}
+function closeModal(){
+  if(!mv)return;modal.classList.remove('open');
+  viewers.splice(viewers.indexOf(mv),1);mSt.removeChild(mv.r.domElement);mv.r.dispose();mv=null}
+mSt.addEventListener('wheel',function(e){if(!mv)return;e.preventDefault();mv.cam.position.z=Math.min(9,Math.max(2.6,mv.cam.position.z+e.deltaY*.005))},{passive:false});
+document.getElementById('mClose').onclick=closeModal;
+modal.addEventListener('pointerdown',function(e){if(e.target===modal)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 
-                    <div class="hero-buttons">
-                        <a href="#urunler" class="primary-button">
-                            Ürünleri Keşfet
-                        </a>
+// STL preview
+function parseSTL(buf){
+  var dv=new DataView(buf),n=dv.getUint32(80,true),pos,i,j;
+  if(buf.byteLength>=84&&84+n*50===buf.byteLength){
+    pos=new Float32Array(n*9);
+    for(i=0;i<n;i++)for(j=0;j<9;j++)pos[i*9+j]=dv.getFloat32(84+i*50+12+(j<3?j:j<6?j:j)*4+Math.floor(j/3)*0,true);
+  }else{
+    var txt=new TextDecoder().decode(buf),re=/vertex\s+([-+\d.eE]+)\s+([-+\d.eE]+)\s+([-+\d.eE]+)/g,m,a=[];
+    while((m=re.exec(txt)))a.push(+m[1],+m[2],+m[3]);
+    pos=new Float32Array(a);
+  }
+  if(!pos.length)throw new Error('empty');
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.computeVertexNormals();return g}
+var uv=makeViewer(document.getElementById('uStage'),{g:function(){return new THREE.BoxGeometry(1.5,1.5,1.5)},flat:true},COLORS.Mavi),stlName='';
+document.getElementById('stlFile').onchange=function(e){
+  var f=e.target.files[0],info=document.getElementById('stlInfo');if(!f)return;
+  if(f.size>40*1024*1024){info.textContent='Dosya 40 MB sınırını aşıyor. Daha küçük bir STL seçin.';return}
+  var rd=new FileReader();
+  rd.onload=function(){try{
+    var g=parseSTL(rd.result);g.rotateX(-Math.PI/2);g.center();g.computeBoundingBox();
+    var s=new THREE.Vector3();g.boundingBox.getSize(s);
+    var mesh=uv.root.children[0].children[0];mesh.geometry.dispose();mesh.geometry=g;mesh.position.set(0,0,0);
+    uv.root.scale.setScalar(2.5/Math.max(s.x,s.y,s.z));uv.root.rotation.set(.35,.6,0);
+    stlName=f.name;info.textContent=f.name+' · '+s.x.toFixed(1)+' × '+s.z.toFixed(1)+' × '+s.y.toFixed(1)+' (en × derinlik × yükseklik, dosya birimi) · '+(g.attributes.position.count/3).toLocaleString('tr-TR')+' üçgen';
+  }catch(err){info.textContent='Dosya okunamadı. Geçerli bir STL (ikili veya ASCII) seçin.'}};
+  rd.readAsArrayBuffer(f)};
+document.getElementById('stlQuote').onclick=function(){
+  var t=document.querySelector('#form textarea');if(stlName)t.value='STL dosyam: '+stlName+'. Bu model için teklif istiyorum.'};
 
-                        <a href="#hakkimizda" class="secondary-button">
-                            Atölyemizi Tanı
-                        </a>
-                    </div>
+// ---- Supabase bağlantısı (admin.html ile aynı adres ve anon anahtar) ----
+var CFG={URL:'https://PROJE-ID.supabase.co',KEY:'ANON-ANAHTAR'};
+var live=CFG.URL.indexOf('PROJE-ID')<0;
+function sbf(path,opt){opt=opt||{};opt.headers=Object.assign({apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY},opt.headers||{});return fetch(CFG.URL+'/rest/v1/'+path,opt)}
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function mkFilters(cs){filters.textContent='';cs.forEach(function(c,i){var b=mk('button','chip',c);b.setAttribute('aria-pressed',i===0);
+  b.onclick=function(){[].forEach.call(filters.children,function(x){x.setAttribute('aria-pressed',x===b)});[].forEach.call(grid.children,function(cd){cd.style.display=(c==='Tümü'||cd.dataset.cat===c)?'':'none'})};filters.appendChild(b)})}
+function addPlain(p){cart.push({n:p.name,p:Number(p.price)||0,c:p.code||'standart'});render();drawer.classList.add('open')}
+var SHAPES={vase:{g:vaseGeo,flat:false},pot:{g:potGeo,flat:true},stand:{g:standGeo,flat:true},gear:{g:gearGeo,flat:true},knot:{g:knotGeo,flat:false},honey:{g:honeyGeo,flat:true,multi:true}};
+function dbCard(p){
+  var card=mk('article','card');card.dataset.cat=p.category||'Diğer';
+  var st=mk('div','stage');st.style.cursor='default';st.style.touchAction='auto';
+  var model=/^https:\/\//.test(p.model_url||''),sh=SHAPES[p.shape],sw=null;
+  if(model||sh){
+    st.style.cursor='';st.style.touchAction='';st.appendChild(mk('span','hint','Sürükleyerek döndürün'));
+    var v=makeViewer(st,model?{g:function(){return new THREE.BoxGeometry(1.5,1.5,1.5)},flat:true}:sh,COLORS.Mavi);
+    sw=mk('div','sw');sw.setAttribute('role','group');sw.setAttribute('aria-label','Renk');
+    Object.keys(COLORS).forEach(function(name){var cb=mk('button');cb.title=name;cb.setAttribute('aria-label',name);cb.style.background=hex(COLORS[name]);cb.setAttribute('aria-pressed',name==='Mavi');
+      cb.onclick=function(){v.mat.color.setHex(COLORS[name]);[].forEach.call(sw.children,function(x){x.setAttribute('aria-pressed',x===cb)})};sw.appendChild(cb)});
+    if(model)fetch(p.model_url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){
+      var g=parseSTL(b);g.rotateX(-Math.PI/2);g.center();g.computeBoundingBox();var sz=new THREE.Vector3();g.boundingBox.getSize(sz);
+      var mesh=v.root.children[0].children[0];mesh.geometry.dispose();mesh.geometry=g;mesh.position.set(0,0,0);
+      v.root.scale.setScalar(2.5/Math.max(sz.x,sz.y,sz.z))}).catch(function(){})
+  }else if(/^https:\/\//.test(p.image_url||'')){var im=document.createElement('img');im.src=p.image_url;im.alt=p.name;im.loading='lazy';im.style.cssText='width:100%;height:100%;object-fit:cover';st.appendChild(im)}
+  var body=mk('div','body'),row=mk('div','row'),n=Number(p.stock)||0;
+  row.appendChild(mk('h3',null,p.name));row.appendChild(mk('span','price',money(Number(p.price)||0)));body.appendChild(row);
+  if(p.description)body.appendChild(mk('p','desc',p.description));
+  var meta=mk('div','meta',(p.code?p.code+' · ':''));meta.appendChild(mk('strong',n>0?'ok':'wait',n>0?'Stokta':'Tükendi'));body.appendChild(meta);
+  var b=mk('button','btn',n>0?'Sepete ekle':'Tükendi');if(n>0)b.onclick=function(){addPlain(p)};else b.disabled=true;
+  if(sw)body.appendChild(sw);body.appendChild(b);card.appendChild(st);card.appendChild(body);return card}
+function loadShop(){
+  if(!live)return;
+  sbf('products?select=*&order=created_at.desc').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
+    if(!rows.length)return;
+    viewers=viewers.filter(function(v){if(grid.contains(v.el)){v.r.dispose();return false}return true});
+    grid.textContent='';rows.forEach(function(p){grid.appendChild(dbCard(p))});
+    mkFilters(['Tümü'].concat(rows.map(function(p){return p.category||'Diğer'}).filter(function(c,i,a){return a.indexOf(c)===i})))
+  }).catch(function(){})}
 
-                    <div class="hero-stats">
-                        <div>
-                            <strong>3D</strong>
-                            <span>Modern Üretim</span>
-                        </div>
+var lastSend=0;
+document.getElementById('checkout').onclick=function(){
+  var note=document.getElementById('cnote');
+  if(!cart.length){note.textContent='Önce sepete ürün ekleyin.';return}
+  if(!live){note.textContent='Online sipariş henüz aktif değil. WhatsApp ile sipariş verebilirsiniz.';return}
+  var nm=document.getElementById('cName').value.trim(),ph=document.getElementById('cPhone').value.trim(),ad=document.getElementById('cAddr').value.trim();
+  if(nm.length<2||ph.replace(/\D/g,'').length<10||ad.length<10){note.textContent='Ad, telefon ve teslimat adresini eksiksiz yazın.';return}
+  if(document.getElementById('hp').value){note.textContent='Siparişiniz alındı.';return}
+  if(Date.now()-lastSend<30000){note.textContent='Lütfen birkaç saniye bekleyin.';return}
+  lastSend=Date.now();note.textContent='Gönderiliyor…';
+  var total=cart.reduce(function(a,x){return a+x.p},0);
+  sbf('orders',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:JSON.stringify({customer_name:nm.slice(0,100),phone:ph.slice(0,30),address:ad.slice(0,300),items:cart,total:total,status:'yeni'})})
+  .then(function(r){note.textContent=r.ok?'Siparişiniz kaydedildi. Onay için WhatsApp düğmesini de kullanabilirsiniz.':'Sipariş kaydedilemedi. WhatsApp ile sipariş verebilirsiniz.'})
+  .catch(function(){note.textContent='Bağlantı hatası. WhatsApp ile sipariş verebilirsiniz.'})};
+loadShop();
 
-                        <div>
-                            <strong>Özgün</strong>
-                            <span>Tasarım</span>
-                        </div>
-
-                        <div>
-                            <strong>Sana Özel</strong>
-                            <span>Kişiselleştirme</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="hero-visual">
-                    <div class="hero-glow"></div>
-                    <div class="hero-cube">3D</div>
-                    <span class="floating-label label-one">Yaratıcılık</span>
-                    <span class="floating-label label-two">Üretim</span>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- KATEGORİLER -->
-        <section class="categories-section">
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="eyebrow">KOLEKSİYONLAR</span>
-                    <h2>Keşfetmeye Başla</h2>
-                    <p>İhtiyacına ve tarzına uygun tasarımları incele.</p>
-                </div>
-
-                <div class="category-list">
-                    <button class="category-button active" data-category="all">
-                        Tüm Ürünler
-                    </button>
-
-                    <button class="category-button" data-category="oyuncak">
-                        Hareketli Oyuncaklar
-                    </button>
-
-                    <button class="category-button" data-category="dekorasyon">
-                        Dekorasyon
-                    </button>
-
-                    <button class="category-button" data-category="aksesuar">
-                        Aksesuar
-                    </button>
-
-                    <button class="category-button" data-category="kisisel">
-                        Kişiye Özel
-                    </button>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- ÜRÜNLER -->
-        <section class="products-section" id="urunler">
-            <div class="container">
-
-                <div class="section-heading products-heading">
-                    <div>
-                        <span class="eyebrow">3D ATÖLYE MAĞAZA</span>
-                        <h2>Öne Çıkan Ürünler</h2>
-                        <p>Senin için hazırlanan özgün tasarımlar.</p>
-                    </div>
-
-                    <div class="product-search">
-                        <input
-                            type="search"
-                            id="productSearch"
-                            placeholder="Ürün ara..."
-                            aria-label="Ürün ara"
-                        >
-                    </div>
-                </div>
-
-                <div class="products-grid" id="productsGrid">
-
-                    <!-- Ürünler JavaScript ile yüklenecek -->
-
-                    <div class="empty-products">
-                        <div class="empty-icon">✦</div>
-                        <h3>Ürünler hazırlanıyor</h3>
-                        <p>Çok yakında burada yeni tasarımlar olacak.</p>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- ATÖLYE TANITIMI -->
-        <section class="about-section" id="hakkimizda">
-            <div class="container about-content">
-
-                <div class="about-visual">
-                    <div class="about-card">
-                        <span class="about-card-icon">⌘</span>
-                        <strong>Hayal Gücü</strong>
-                        <span>Üretime dönüşüyor.</span>
-                    </div>
-                </div>
-
-                <div class="about-text">
-                    <span class="eyebrow">BİZ KİMİZ?</span>
-
-                    <h2>
-                        Fikirlerden
-                        <span>gerçek ürünlere.</span>
-                    </h2>
-
-                    <p>
-                        3D Atölye, dijital tasarımları gerçek dünyaya
-                        taşıyan bir üretim atölyesidir.
-                    </p>
-
-                    <p>
-                        Hareketli oyuncaklardan dekoratif ürünlere,
-                        aksesuarlardan kişiye özel tasarımlara kadar
-                        farklı fikirleri 3D baskı teknolojisiyle
-                        hayata geçiriyoruz.
-                    </p>
-
-                    <a href="#iletisim" class="primary-button">
-                        Bizimle İletişime Geç
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- İLETİŞİM -->
-        <section class="contact-section" id="iletisim">
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="eyebrow">BİZE ULAŞ</span>
-                    <h2>Aklında Bir Tasarım mı Var?</h2>
-                    <p>
-                        Kişiye özel ürün ve tasarım taleplerin için
-                        bizimle iletişime geçebilirsin.
-                    </p>
-                </div>
-
-                <a
-                    href="https://wa.me/905537644585"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="primary-button"
-                >
-                    WhatsApp ile İletişim
-                </a>
-
-            </div>
-        </section>
-
-    </main>
-
-
-    <!-- ALT BİLGİ -->
-    <footer class="site-footer">
-        <div class="container footer-content">
-
-            <a href="/" class="logo">
-                <span class="logo-icon">3D</span>
-                <span>ATÖLYE</span>
-            </a>
-
-            <p>
-                © <span id="currentYear"></span> 3D Atölye.
-                Tüm hakları saklıdır.
-            </p>
-
-            <a href="#anasayfa">Yukarı Çık ↑</a>
-
-        </div>
-    </footer>
-
-
-    <script type="module" src="/js/main.js"></script>
-
+render();requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
