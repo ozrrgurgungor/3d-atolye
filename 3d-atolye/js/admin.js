@@ -10,6 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
         $(id).textContent = text || "";
     };
 
+    if (!sb) {
+        msg("loginMessage", "Supabase ayarlari eksik. Build ortam degiskenlerini kontrol et.");
+        document.querySelector("#loginForm button[type='submit']").disabled = true;
+        return;
+    }
+
     // Gerçek admin yetkisini Supabase veritabanından kontrol et.
     async function adminRole() {
         const { data, error } = await sb.rpc("is_admin");
