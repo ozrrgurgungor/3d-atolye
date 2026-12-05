@@ -7,7 +7,7 @@ const siteDir = resolve(rootDir, "3d-atolye");
 
 export default defineConfig({
     root: siteDir,
-    base: "/3d-atolye/",
+    base: "./",
 
     server: {
         host: "0.0.0.0",
